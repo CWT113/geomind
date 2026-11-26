@@ -287,8 +287,6 @@ export const sidebar = {
 	  collapsed: true,
 	  items: [
 		{ text: "集合简介", link: "/backend/java/javaee/集合简介.md" },
-		{ text: "Iterator 迭代器接口", link: "/backend/java/javaee/Iterator.md" },
-		{ text: "Collection 集合根接口", link: "/backend/java/javaee/Collection.md" },
 		{ text: "List 集合", link: "/backend/java/javaee/List.md" },
 		{ text: "Set 集合", link: "/backend/java/javaee/Set.md" },
 		{ text: "Queue 队列", link: "/backend/java/javaee/Queue.md" },
@@ -504,7 +502,7 @@ export const sidebar = {
   // Java模块 - 数据解构和算法
   "/backend/java/data-structure/": [
 	{
-	  text: "基础数据结构篇",
+	  text: "数据结构篇",
 	  collapsed: false,
 	  items: [
 		{
@@ -529,6 +527,7 @@ export const sidebar = {
 		},
 		{
 		  text: "队列",
+		  collapsed: true,
 		  link: "/backend/java/data-structure/basic-structure/6.队列.md",
 		  items: [
 			{
@@ -561,7 +560,7 @@ export const sidebar = {
 	},
 	{
 	  text: "基础算法篇",
-	  collapsed: false,
+	  collapsed: true,
 	  items: [
 		{
 		  text: "查找算法",
