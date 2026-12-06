@@ -21,6 +21,41 @@ export default defineConfig({
   markdown: {
     math: true,
     lineNumbers: true,
+    config(md) {
+      md.inline.ruler.before("emphasis", "marker_highlight", (state, silent) => {
+        const start = state.pos;
+        if (state.src.slice(start, start + 2) !== "==") return false;
+
+        const end = state.src.indexOf("==", start + 2);
+        if (end === -1 || end === start + 2) return false;
+
+        const rawContent = state.src.slice(start + 2, end);
+        const optionMatch = /^(yellow|blue|mint|pink|purple|orange|wave|wavy):([\s\S]+)$/i.exec(rawContent);
+        const option = optionMatch?.[1].toLowerCase();
+        const style = option === "wave" || option === "wavy" ? "wave" : "highlight";
+        const color = style === "highlight" ? option : undefined;
+        const content = optionMatch ? optionMatch[2] : rawContent;
+        if (!content.trim() || /[\r\n]/.test(content) || silent) return false;
+
+        const token = state.push("marker_highlight", "span", 0);
+        token.content = content;
+        token.meta = { color, style };
+        token.children = state.md
+          .parseInline(content, state.env)
+          .find((inlineToken) => inlineToken.type === "inline")?.children ?? [];
+        state.pos = end + 2;
+        return true;
+      });
+
+      md.renderer.rules.marker_highlight = (tokens, index, options, env, renderer) => {
+        const token = tokens[index];
+        const children = token.children ?? [];
+        const className = token.meta?.style === "wave"
+          ? "mw"
+          : `mh${token.meta?.color ? ` mh-${token.meta.color}` : ""}`;
+        return `<span class="${className}">${renderer.renderInline(children, options, env)}</span>`;
+      };
+    },
     image: {
       lazyLoading: false,
     },

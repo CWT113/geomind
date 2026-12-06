@@ -134,8 +134,6 @@ ArrayList<String> list = new ArrayList<>(1000);
 
 
 
-### 
-
 ### 误区二
 
 谨慎使用 `Arrays.asList(array)` 转换出来的集合，它的底层并不是 `java.util.ArrayList`，而是 Arrays 的一个内部类。这个内部类没有实现 `add()` 和 `remove()` 方法，调用它们会直接抛出 UnsupportedOperationException。
@@ -145,7 +143,7 @@ ArrayList<String> list = new ArrayList<>(1000);
 ```java
 public static void main(String[] args) {
   List<Integer> list = Arrays.asList(1, 2, 3, 4, 5);
-  list.add(10); // [!code --]
+  list.add(10); // 报 UnsupportedOperationException 错  // [!code --]
 
   ArrayList<Integer> list = new ArrayList<>(Arrays.asList(1, 2, 3, 4, 5)); // [!code ++]
   list.add(10);
@@ -263,7 +261,7 @@ LinkedList 是另一个核心集合类，它的底层是基于 **双向链表** 
 
 | 分类         | 方法               | 描述                  |
 | :----------: | ------------------ | --------------------- |
-| List 基础操作 | add(e) / remove(e) | 尾部添加/删除指定元素 |
+| 基础操作 | add(e) / remove(e) | 尾部添加/删除指定元素 |
 | 头部/尾部特有 | addFirst(e) / addLast(e) | 最前面/最后面添加元素 |
 |              | getFirst() / getLast() | 获取第一个/最后一个元素 |
 | | removeFirst() / removeLast() | 移除并返回第一个/最后一个元素 |
@@ -274,12 +272,12 @@ LinkedList 是另一个核心集合类，它的底层是基于 **双向链表** 
 
 ```java {5,9,11,14,16,18,22} [普通List]
 public static void main(String[] args) {
-  LinkedList<String> linkedList = new LinkedList<>();
-  linkedList.add("BBB");
-  linkedList.add("CCC");
-  linkedList.addFirst("AAA");
-  linkedList.addLast("DDD");
-  System.out.println(linkedList); // [AAA, BBB, CCC, DDD]
+  List<String> list = new LinkedList<>();
+  list.add("A");
+  list.add("B");
+  list.addFirst("C");
+  list.addLast("D");
+  System.out.println(list); // [C, A, B, D]
 
   String res1 = linkedList.get(1);
   System.out.println(res1); // BBB
